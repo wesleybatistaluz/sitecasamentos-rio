@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casamento Wesley & Júlia</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes (Playfair Display para títulos elegantes, Lato para texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        serenity: {
+                            50: '#F0F7FA',
+                            100: '#E1EFF6',
+                            200: '#C3DFED',
+                            300: '#A5CFE4', // Serenity Principal
+                            400: '#87BFDB',
+                            500: '#69AFD2',
+                            600: '#4B90B3',
+                            800: '#2E5A70',
+                        },
+                        gold: {
+                            100: '#F9F1D8',
+                            400: '#D4AF37',
+                        }
+                    },
+                    fontFamily: {
+                        script: ['Great Vibes', 'cursive'],
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'floral-pattern': "url('https://www.transparenttextures.com/patterns/flower-trail.png')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados */
+        .hero-bg {
+            /* --- FOTO DO SAVE THE DATE --- */
+            /* Substitua o link abaixo pela sua foto (ex: 'foto-casal.jpg') */
+            background-image: linear-gradient(rgba(46, 90, 112, 0.4), rgba(46, 90, 112, 0.4)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Fundo da Igreja */
+        .church-bg {
+            /* --- FOTO DA IGREJA --- */
+            /* COLOQUE AQUI O LINK DA FOTO DA SUA IGREJA (ex: 'igreja.jpg') */
+            background-image: url('https://images.unsplash.com/photo-1548625361-bd8769a9b702?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Flores nos cantos - Estilizadas para parecer aquarela/papelaria */
+        .floral-corner-tl {
+            position: fixed;
+            top: -20px;
+            left: -20px;
+            width: 300px;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.85;
+            mix-blend-mode: multiply; /* Faz o branco da imagem sumir no fundo claro */
+            mask-image: linear-gradient(to bottom right, black 50%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom right, black 50%, transparent 100%);
+        }
+        .floral-corner-br {
+            position: fixed;
+            bottom: -20px;
+            right: -20px;
+            width: 300px;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.85;
+            mix-blend-mode: multiply;
+            transform: rotate(180deg);
+            mask-image: linear-gradient(to bottom right, black 50%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom right, black 50%, transparent 100%);
+        }
+
+        /* Divisória em forma de onda */
+        .wave-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+        .wave-divider svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 60px;
+        }
+        .wave-divider .shape-fill {
+            fill: #FFFFFF;
+        }
+
+        /* Animação suave */
+        .fade-in-up {
+            animation: fadeInUp 1.5s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-600 bg-serenity-50 relative selection:bg-serenity-200">
+
+    <!-- Decoração Floral (Cantos) - Usando fotos reais de flores azuis -->
+    <img src="https://images.unsplash.com/photo-1596436640571-06900a0d9237?q=80&w=600&auto=format&fit=crop" class="floral-corner-tl rounded-br-full" alt="Decoração Floral Superior">
+    <img src="https://images.unsplash.com/photo-1596436640571-06900a0d9237?q=80&w=600&auto=format&fit=crop" class="floral-corner-br rounded-br-full" alt="Decoração Floral Inferior">
+
+
+    <!-- Navbar Transparente -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="font-script text-4xl text-serenity-600">W & J</a>
+            
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex space-x-8 text-sm font-serif tracking-widest uppercase text-gray-500">
+                <a href="#historia" class="hover:text-serenity-500 transition">Nossa História</a>
+                <a href="#galeria" class="hover:text-serenity-500 transition">Fotos</a>
+                <a href="#cerimonia" class="hover:text-serenity-500 transition">Cerimônia</a>
+                <a href="#presentes" class="hover:text-serenity-500 transition">Lista de Presentes</a>
+                <a href="#recados" class="hover:text-serenity-500 transition">Recados</a>
+            </div>
+
+            <!-- Botão Mobile -->
+            <button class="md:hidden text-gray-500"><i class="fas fa-bars text-xl"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center text-center hero-bg">
+        <div class="absolute inset-0 bg-serenity-800/30"></div> <!-- Máscara azulada -->
+        
+        <div class="text-white z-10 px-4 fade-in-up relative">
+            <div class="mb-6 text-serenity-100 text-xl tracking-[0.4em] uppercase drop-shadow-md">Save The Date</div>
+            <h1 class="font-script text-7xl md:text-9xl mb-8 text-white drop-shadow-2xl">Wesley & Júlia</h1>
+            <div class="w-32 h-1 bg-white mx-auto mb-10 rounded-full shadow-lg"></div>
+            <p class="font-serif text-3xl md:text-4xl italic drop-shadow-md">31 de Outubro de 2026</p>
+            
+            <!-- Contador Elegante -->
+            <div class="mt-16 flex justify-center space-x-6 md:space-x-10 text-center font-serif">
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg min-w-[90px] border border-white/40 shadow-xl">
+                    <span id="days" class="block text-4xl font-bold">00</span>
+                    <span class="text-xs uppercase tracking-wider">Dias</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg min-w-[90px] border border-white/40 shadow-xl">
+                    <span id="hours" class="block text-4xl font-bold">00</span>
+                    <span class="text-xs uppercase tracking-wider">Horas</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg min-w-[90px] border border-white/40 shadow-xl">
+                    <span id="minutes" class="block text-4xl font-bold">00</span>
+                    <span class="text-xs uppercase tracking-wider">Min</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Divisória Ondulada -->
+        <div class="wave-divider">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Nossa História -->
+    <section id="historia" class="py-24 bg-white relative z-10">
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 bg-floral-pattern pointer-events-none"></div>
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-script text-6xl text-serenity-600 mb-4">Nossa História</h2>
+                <p class="font-serif italic text-gray-500 text-lg">Como tudo começou até o grande sim</p>
+                <div class="flex justify-center mt-6">
+                    <i class="fas fa-heart text-serenity-300 text-2xl animate-pulse"></i>
+                </div>
+            </div>
+
+            <div class="space-y-16">
+                <!-- História 1 -->
+                <div class="flex flex-col md:flex-row items-center gap-10">
+                    <div class="w-full md:w-1/2 flex justify-end">
+                        <div class="relative p-2 bg-white shadow-xl rotate-2 hover:rotate-0 transition duration-500">
+                            <!-- DICA: Coloque uma foto de vocês aqui -->
+                            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="O Primeiro Encontro" class="w-full max-w-sm object-cover h-72">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 text-center md:text-left">
+                        <h3 class="font-serif text-3xl text-serenity-800 mb-4">O Primeiro Encontro</h3>
+                        <p class="text-gray-600 leading-relaxed text-lg font-light">Foi um momento mágico e inesperado. Desde o primeiro olhar, sabíamos que havia algo especial no ar. Uma conversa que durou horas e um sorriso que nunca mais saiu dos nossos rostos.</p>
+                    </div>
+                </div>
+
+                <!-- História 2 -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-10">
+                    <div class="w-full md:w-1/2 flex justify-start">
+                         <div class="relative p-2 bg-white shadow-xl -rotate-2 hover:rotate-0 transition duration-500">
+                             <!-- DICA: Coloque uma foto do pedido aqui -->
+                            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="O Pedido" class="w-full max-w-sm object-cover h-72">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 text-center md:text-right">
+                        <h3 class="font-serif text-3xl text-serenity-800 mb-4">O Pedido de Namoro</h3>
+                        <p class="text-gray-600 leading-relaxed text-lg font-light">Cada dia juntos fortalecia nosso laço. O pedido veio para selar o que nossos corações já gritavam: nascemos um para o outro.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nova Seção: Galeria de Fotos -->
+    <section id="galeria" class="py-20 bg-serenity-50 relative z-10">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-script text-5xl text-serenity-600 mb-4">Nossos Momentos</h2>
+                <p class="text-gray-500">Um pouco da nossa trajetória em imagens</p>
+            </div>
+            
+            <!-- Grid de Fotos -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Foto 1 -->
+                <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                    <img src="f40708352.jpg" alt="Nossa Foto 1" class="w-full h-full object-cover">
+                </div>
+                <!-- Foto 2 -->
+                <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                    <img src="f53796832.jpg" alt="Nossa Foto 2" class="w-full h-full object-cover">
+                </div>
+                <!-- Foto 3 -->
+                <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                    <img src="f92134496.png" alt="Nossa Foto 3" class="w-full h-full object-cover">
+                </div>
+                <!-- Foto 4 -->
+                <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                    <img src="f372082432.jpg" alt="Nossa Foto 4" class="w-full h-full object-cover">
+                </div>
+                <!-- Foto 5 -->
+                <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                    <img src="PXL_20251115_180211865.jpg" alt="Nossa Foto 5" class="w-full h-full object-cover">
+                </div>
+                <!-- Foto 6 -->
+                <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                    <img src="PXL_20250503_185442581.jpg" alt="Nossa Foto 6" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <div class="text-center mt-6">
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Cerimônia (Com fundo da igreja) -->
+    <section id="cerimonia" class="relative py-32 text-center text-white church-bg z-10">
+        <!-- Camada escura transparente (Aumentei a opacidade para 85% para destacar o texto) -->
+        <div class="absolute inset-0 bg-serenity-800/85 backdrop-blur-[2px]"></div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-6 border-y-2 border-white/30 py-16">
+            <h2 class="font-script text-6xl md:text-7xl mb-6 text-white drop-shadow-lg">Cerimônia Religiosa</h2>
+            
+            <div class="my-8">
+                <!-- Ícone em Dourado para contraste -->
+                <i class="fas fa-church text-5xl mb-6 text-gold-400 drop-shadow-md"></i>
+                <h3 class="font-serif text-3xl md:text-5xl font-bold mb-4 tracking-wide text-white drop-shadow-md">Paróquia Divino Espírito Santo</h3>
+                <p class="font-sans text-xl md:text-2xl uppercase tracking-[0.2em] mb-2 text-serenity-100 font-bold">Cristina - MG</p>
+                <!-- Divisória Dourada -->
+                <div class="w-24 h-1 bg-gold-400 mx-auto my-8 shadow-lg"></div>
+                <p class="font-serif text-4xl italic text-white drop-shadow-md">Às 16:00 Horas</p>
+            </div>
+
+            <p class="text-white max-w-2xl mx-auto mt-8 font-light text-lg drop-shadow">
+                Contamos com sua presença para abençoar nossa união neste lugar sagrado.
+            </p>
+            
+            <!-- Botão com fundo Dourado para chamar atenção -->
+            <a href="https://maps.google.com/?q=Paróquia+Divino+Espírito+Santo+Cristina+MG" target="_blank" class="mt-10 inline-block bg-gold-400 hover:bg-white border border-transparent text-serenity-800 font-bold px-8 py-3 rounded-full uppercase text-sm tracking-widest transition duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                Ver Localização
+            </a>
+        </div>
+    </section>
+
+    <!-- Lista de Presentes -->
+    <section id="presentes" class="py-24 bg-white z-10 relative">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-script text-6xl text-serenity-600 mb-4">Lista de Presentes</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto text-lg">
+                    Construir nosso lar é um sonho. Se desejar nos presentear, aqui estão algumas sugestões.
+                </p>
+            </div>
+
+            <!-- Grid de Presentes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Geladeira -->
+                <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Cozinha com Geladeira">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Geladeira</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                <!-- Fogão/Forno -->
+                <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Fogão na Cozinha">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Fogão / Forno</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                <!-- Microondas -->
+                <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1585659722983-3a675dabf23d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Microondas">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Microondas</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                <!-- Airfryer -->
+                <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Fritadeira / Airfryer">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Airfryer</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                 <!-- Panela de Pressão Elétrica -->
+                 <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1585507106096-7c9869189676?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Panela Elétrica">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Panela de Pressão Elétrica</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                 <!-- Panela de Arroz -->
+                 <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Arroz na Panela">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Panela de Arroz</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                <!-- Batedeira -->
+                <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1594385208974-2e75f8d7bb48?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Batedeira">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Batedeira</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                <!-- Liquidificador -->
+                <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1570222094114-28a9d88a2b64?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Liquidificador">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Liquidificador</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                 <!-- Sanduicheira -->
+                 <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Sanduiche Torrado">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Sanduicheira</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                <!-- Jogo de Panelas -->
+                <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556912173-3db406fa8819?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Jogo de Panelas">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Jogo de Panelas</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                <!-- Jogo de Lençóis -->
+                <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1522771753035-4848230d3f57?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Cama Arrumada">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Jogo de Lençóis</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                <!-- Jogo de Toalhas -->
+                <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1616627547584-bf28cee262db?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Toalhas no Banheiro">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Jogo de Toalhas</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                <!-- Sofá -->
+                <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Sala com Sofá">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Sofá</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                <!-- Mesa de Jantar -->
+                <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Mesa de Jantar">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Mesa de Jantar</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                <!-- Televisão -->
+                <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Sala com TV">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Televisão</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+                <!-- Armário de Cozinha -->
+                <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745a30bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Armário de Cozinha">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Armário de Cozinha</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+                
+                 <!-- Jogo de Café -->
+                 <div class="bg-serenity-50 rounded-xl overflow-hidden shadow-md group hover:shadow-2xl transition border border-serenity-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500" alt="Mesa de Café">
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-serif text-xl font-bold text-gray-700">Jogo de Café</h3>
+                        <button onclick="alert('Obrigado!')" class="mt-3 bg-serenity-400 text-white px-6 py-2 rounded-full hover:bg-serenity-600 transition text-xs font-bold uppercase">Presentear</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Mural de Recados -->
+    <section id="recados" class="py-24 bg-serenity-50 relative z-10">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <i class="fas fa-envelope-open-text text-4xl text-serenity-300 mb-4"></i>
+                <h2 class="font-script text-5xl text-serenity-600">Mural de Amor</h2>
+                <p class="text-gray-500 mt-4">Deixe uma mensagem para guardarmos em nossos corações.</p>
+            </div>
+
+            <!-- Formulário -->
+            <div class="bg-white p-8 rounded-xl shadow-lg mb-12 border border-serenity-100">
+                <form id="messageForm" class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Seu Nome</label>
+                        <input type="text" id="guestName" class="w-full bg-serenity-50 border-none p-4 rounded-lg focus:ring-2 focus:ring-serenity-300 transition" placeholder="Ex: Tio Carlos" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Sua Mensagem</label>
+                        <textarea id="guestMsg" rows="3" class="w-full bg-serenity-50 border-none p-4 rounded-lg focus:ring-2 focus:ring-serenity-300 transition" placeholder="Escreva algo bonito para nós..." required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-serenity-400 text-white font-bold py-4 rounded-lg hover:bg-serenity-500 transition uppercase tracking-widest text-sm shadow-md">Enviar Mensagem</button>
+                </form>
+            </div>
+
+            <!-- Lista de Mensagens (Simulação) -->
+            <div id="messagesList" class="space-y-4">
+                <!-- As mensagens aparecerão aqui via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-12 border-t border-gray-100 relative z-10">
+        <div class="text-center font-serif text-gray-400">
+            <div class="font-script text-5xl text-serenity-400 mb-4">W & J</div>
+            <p class="mb-2 tracking-widest text-sm uppercase">31 de Outubro de 2026</p>
+            <p class="text-xs opacity-60 mt-4">Cristina - Minas Gerais</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- Lógica do Contador ---
+        (function() {
+            const weddingDate = new Date("Oct 31, 2026 16:00:00").getTime();
+            
+            const timer = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+                const dEl = document.getElementById("days");
+                const hEl = document.getElementById("hours");
+                const mEl = document.getElementById("minutes");
+
+                if(dEl) dEl.innerHTML = days < 10 ? '0'+days : days;
+                if(hEl) hEl.innerHTML = hours < 10 ? '0'+hours : hours;
+                if(mEl) mEl.innerHTML = minutes < 10 ? '0'+minutes : minutes;
+
+                if (distance < 0) {
+                    clearInterval(timer);
+                }
+            }, 1000);
+        })();
+
+        // --- Lógica do Mural de Recados (Simulação Local) ---
+        const messageForm = document.getElementById('messageForm');
+        const messagesList = document.getElementById('messagesList');
+        
+        // Mensagens iniciais de exemplo
+        let messages = [
+            { name: "Família Silva", msg: "Que a felicidade deste dia se multiplique por toda a vida!" },
+            { name: "Madrinha Ana", msg: "Mal posso esperar para ver vocês no altar!" }
+        ];
+
+        function renderMessages() {
+            messagesList.innerHTML = '';
+            messages.forEach(m => {
+                const div = document.createElement('div');
+                div.className = 'bg-white p-6 rounded-lg shadow-sm border border-serenity-100 flex gap-4 items-start';
+                div.innerHTML = `
+                    <div class="flex-shrink-0">
+                        <div class="w-10 h-10 bg-serenity-100 rounded-full flex items-center justify-center text-serenity-500">
+                            <i class="fas fa-heart text-sm"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-serif font-bold text-gray-800 text-lg">${m.name}</h4>
+                        <p class="text-gray-600 font-light mt-1 italic">"${m.msg}"</p>
+                    </div>
+                `;
+                messagesList.appendChild(div);
+            });
+        }
+
+        messageForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('guestName').value;
+            const msg = document.getElementById('guestMsg').value;
+
+            if(name && msg) {
+                // Adiciona ao topo
+                messages.unshift({ name, msg });
+                renderMessages();
+                messageForm.reset();
+                alert('Mensagem enviada com sucesso! (Ela aparecerá abaixo)');
+            }
+        });
+
+        // Inicializa as mensagens
+        renderMessages();
+
+        // --- Navbar Scroll Effect ---
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) {
+                nav.classList.add('py-2', 'bg-white/95');
+                nav.classList.remove('py-4', 'bg-white/80');
+            } else {
+                nav.classList.add('py-4', 'bg-white/80');
+                nav.classList.remove('py-2', 'bg-white/95');
+            }
+        });
+    </script>
+</body>
+</html>
